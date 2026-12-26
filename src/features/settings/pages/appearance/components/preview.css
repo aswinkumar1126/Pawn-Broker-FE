@@ -1,0 +1,207 @@
+.sample-frame {
+  container-type: inline-size;
+  margin: auto;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 28px #0d243417,
+    0 0 0 1px var(--border);
+}
+.sample-frame.mobile {
+  max-width: 344px;
+}
+.sample {
+  display: flex;
+  font-size: var(--text-xs);
+  background: var(--background);
+  font-variant-numeric: tabular-nums;
+}
+.sample aside {
+  flex: 0 0 max(145px, 23%);
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+  padding: 21px 12px;
+}
+.sample .brand {
+  font-size: var(--text-md);
+  margin: 0 0 28px;
+}
+.sample .brand > :first-child {
+  width: 25px;
+  height: 25px;
+}
+.sample aside > span svg {
+  flex-shrink: 0;
+}
+.sample aside > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 6px;
+  border-radius: 7px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  opacity: 0.8;
+}
+.sample aside > span:first-of-type {
+  color: var(--sidebar-primary);
+  background: color-mix(in srgb, var(--sidebar-primary) 10%, transparent);
+  opacity: 1;
+}
+.sample-main {
+  padding: 20px;
+  flex: 1;
+  min-width: 0;
+}
+.sample-heading,
+.figures,
+.figures strong,
+.figures small,
+.trend-title,
+.trend-title span,
+.months,
+.loan {
+  display: flex;
+  align-items: center;
+}
+.sample-heading,
+.months {
+  justify-content: space-between;
+}
+.sample-heading h3 {
+  font-size: var(--text-lg);
+}
+.sample-heading button {
+  padding: 8px 12px;
+  font-size: var(--text-xs);
+  gap: 5px;
+}
+.figures {
+  gap: 12px;
+  margin: 17px 0 12px;
+}
+.figures > div,
+.trend,
+.recent {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.figures > div {
+  flex: 1;
+}
+.figures span,
+.trend-title span,
+.months,
+.loan span + span {
+  color: var(--muted-foreground);
+  font-size: var(--text-2xs);
+}
+.figures strong {
+  font: 800 var(--text-lg) var(--font-heading);
+  letter-spacing: -0.03em;
+  margin-top: 4px;
+  gap: 10px;
+}
+.figures small {
+  gap: 2px;
+  font-size: var(--text-2xs);
+  padding: 3px 5px;
+}
+.trend-title {
+  gap: 12px;
+}
+.trend-title strong {
+  margin-right: auto;
+}
+.trend-title span {
+  gap: 5px;
+  font-size: var(--text-2xs);
+}
+.trend-title i {
+  background: var(--brand-ink);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.trend-title span:last-child i {
+  background: var(--secondary);
+}
+.trend svg {
+  width: 100%;
+  height: 104px;
+  margin: 14px 0 5px;
+}
+.months {
+  font-size: var(--text-2xs);
+}
+.recent {
+  margin-top: 12px;
+  padding-bottom: 6px;
+}
+.recent > strong {
+  display: block;
+  margin-bottom: 10px;
+}
+.loan {
+  border-top: 1px solid var(--border);
+  padding: 9px 0;
+  gap: 8px;
+  font-size: var(--text-2xs);
+  font-weight: 500;
+}
+.loan span {
+  flex: 1;
+}
+.loan b {
+  font-weight: 600;
+  margin-right: 4%;
+}
+.loan small {
+  font-size: var(--text-2xs);
+  min-width: 60px;
+  text-align: center;
+}
+.loan:nth-of-type(2) small {
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+@container (max-width:520px) {
+  .sample aside {
+    display: none;
+  }
+  .sample-main {
+    padding: 12px;
+  }
+  .loan span + span {
+    display: none;
+  }
+}
+@container (max-width:410px) {
+  .figures > div,
+  .trend,
+  .recent {
+    padding: 10px;
+  }
+  .figures strong {
+    font-size: var(--text-md);
+  }
+  .figures small {
+    display: none;
+  }
+  .trend-title {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .loan b {
+    margin-right: 0;
+  }
+  .sample-heading h3 {
+    font-size: var(--text-md);
+  }
+  .trend-title span {
+    font-size: var(--text-2xs);
+  }
+}

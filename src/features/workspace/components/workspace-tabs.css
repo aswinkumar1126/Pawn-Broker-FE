@@ -1,0 +1,204 @@
+.workspace-tabs,
+.workspace-tab-list,
+.workspace-tab,
+.workspace-tab button,
+.tab-tool,
+.tab-switcher button,
+.tab-switcher > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.workspace-tabs {
+  padding: 2px clamp(6px, 1vw, 20px);
+  gap: 3px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+}
+.workspace-tab-list {
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 4px;
+  margin-inline: 4px;
+  flex: 0 1 auto;
+}
+.workspace-tab {
+  border: 1px solid transparent;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  padding: 0 2px 0 0;
+  gap: 2px;
+  transition: background var(--ui-speed);
+}
+.workspace-tab:hover,
+.tab-tool:hover,
+.tab-end:hover,
+.tab-switcher button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.workspace-tab[data-current='true'],
+.tab-switcher > div[data-current='true'] {
+  color: var(--brand-ink);
+  background: color-mix(in srgb, var(--brand-ink) 8%, var(--card));
+  border-color: color-mix(in srgb, var(--brand-ink) 19%, var(--card));
+}
+.workspace-tab[data-dragging='true'] {
+  opacity: 0.5;
+}
+.workspace-tab [role='tab'] {
+  padding: 3px 2px 3px 4px;
+  gap: 7px;
+  font-weight: 550;
+}
+.workspace-tab[data-current='true'] [role='tab'] {
+  font-weight: 650;
+}
+.workspace-tab [role='tab'] span,
+.mobile-tab-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+.workspace-tab .tab-end {
+  padding: 2px;
+  border-radius: calc(var(--radius) * 0.65);
+  opacity: 0.62;
+}
+.workspace-tab:is(:hover, [data-current='true'], [data-pinned='true']) .tab-end {
+  opacity: 1;
+}
+.tab-end:hover {
+  box-shadow: 0 0 0 1px var(--border);
+}
+.tab-dirty {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-ink);
+  box-shadow: 0 0 0 2px var(--card);
+}
+.workspace-tabs .tab-tool {
+  justify-content: center;
+  height: 32px;
+  min-width: 30px;
+  border-radius: var(--radius);
+  gap: 6px;
+}
+.workspace-tabs button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.workspace-tabs button:disabled,
+.tab-switcher button:disabled,
+.tab-popup [data-disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+.workspace-tabs .tab-count {
+  margin-left: auto;
+  padding-inline: 8px;
+}
+.tab-count b {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.mobile-tab-title {
+  display: none;
+}
+.tab-switcher > div {
+  border-radius: var(--radius);
+  padding: 3px;
+  font-size: var(--text-xs);
+}
+.tab-switcher button {
+  padding: 8px;
+  gap: 8px;
+  border-radius: var(--radius);
+}
+.tab-switcher button:first-child {
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tab-switcher svg,
+.tab-tool svg {
+  flex-shrink: 0;
+}
+.tab-switcher h3 {
+  padding: 16px 8px 6px;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+}
+.workspace[data-focus='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace[data-focus='true'] :is(.desktop-sidebar, .workspace-header, .trail) {
+  display: none;
+}
+.workspace[data-focus='true'] .workspace-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 22;
+}
+.record-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  gap: var(--section-gap, 18px);
+  align-items: start;
+}
+.record-layout > section {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .workspace-tab-list {
+    display: none;
+  }
+  .workspace-tabs .tab-count {
+    flex: 1;
+    justify-content: flex-start;
+    overflow: hidden;
+    background: var(--muted);
+  }
+  .mobile-tab-title {
+    display: block;
+    color: var(--foreground);
+    font-weight: 600;
+  }
+  .tab-add {
+    order: 1;
+  }
+  .workspace-tabs .tab-tool {
+    min-height: 35px;
+  }
+}
+@media (max-width: 400px) {
+  .workspace-tabs .history-tool {
+    display: none;
+  }
+  .tab-switcher button {
+    padding: 7px 5px;
+  }
+}
+
+[data-sticky-header='true'] .workspace:not([data-focus='true']) .workspace-tabs {
+  position: sticky;
+  top: var(--header-offset);
+  z-index: 22;
+}
+[data-sticky-header='true']
+  .workspace-body:has(.workspace-tabs)
+  .appearance-page
+  .preview {
+  top: calc(var(--workspace-offset, 120px) + 12px);
+}
+@media (min-width: 761px) {
+  .workspace-tabs .mobile-dirty {
+    display: none;
+  }
+}

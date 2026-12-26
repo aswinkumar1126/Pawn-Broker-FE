@@ -1,0 +1,232 @@
+/* Workspace typography and controls. Document artwork uses its own sizing. */
+body {
+  font-weight: var(--ui-weight);
+  letter-spacing: var(--tracking-ui);
+}
+:root body svg.lucide {
+  stroke-width: var(--ui-stroke);
+}
+:root .ui-field,
+:root .ui-button,
+:root .workspace-search,
+:root .nav-item,
+:root .new-loan,
+:root .shell-icon:not(.header-actions *),
+:root .appearance-sections button {
+  border-radius: var(--radius);
+  transition-duration: var(--ui-speed);
+}
+:root :is(.ui-panel, .summary-tile, .surface, .print-studio, .sample-panel) {
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+[data-surface='Flat']
+  :is(.ui-panel, .summary-tile, .surface, .print-studio, .sample-panel) {
+  border-color: transparent;
+  box-shadow: none;
+}
+[data-surface='Elevated']
+  :is(.ui-panel, .summary-tile, .surface, .print-studio, .sample-panel) {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--card) 96%, var(--brand-ink));
+}
+[data-surface='Elevated'] .metrics .summary-tile:first-child {
+  background-color: var(--sidebar);
+}
+[data-input-style='Filled'] .ui-field:not(:disabled, [aria-invalid='true']) {
+  background: var(--muted);
+  border-color: transparent;
+}
+[data-input-style='Underlined'] .ui-field {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  background-color: transparent;
+  padding-inline: 3px;
+}
+[data-input-style] .ui-field:focus:not([aria-invalid='true']) {
+  border-color: var(--brand-ink);
+}
+[data-button-style='Soft'] :is(.ui-button[data-variant='primary'], .new-loan) {
+  color: var(--brand-ink);
+  background: color-mix(in srgb, var(--brand-ink) 10%, var(--card));
+}
+[data-button-style='Outlined'] :is(.ui-button[data-variant='primary'], .new-loan) {
+  color: var(--brand-ink);
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+:root .workspace {
+  --sidebar-width: var(--nav-width);
+}
+.workspace .workspace-content {
+  width: min(100%, var(--content-limit));
+}
+[data-spacing='Tight'] .workspace-content {
+  padding: 12px;
+}
+[data-spacing='Spacious'] .workspace-content {
+  padding: clamp(16px, 3vw, 52px);
+}
+html[data-spacing='Tight'] {
+  --section-gap: 12px;
+}
+html[data-spacing='Spacious'] {
+  --section-gap: 30px;
+}
+[data-breadcrumbs='false'] .trail {
+  display: none;
+}
+[data-header-style='Compact'] .workspace .workspace-header {
+  height: 56px;
+  min-height: 56px;
+}
+[data-header-style='Compact']
+  .workspace-header
+  :is(.branch-label small, .operator-name small) {
+  display: none;
+}
+[data-sticky-header='false'] .workspace .workspace-header {
+  position: relative;
+  top: auto;
+}
+[data-header-style='Floating'] .workspace-header {
+  margin: 8px clamp(4px, 1vw, 18px);
+  top: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+[data-sidebar-style='Floating'] .desktop-sidebar {
+  padding: 8px 0 8px 8px;
+}
+[data-sidebar-style='Floating'] .desktop-sidebar .workspace-nav {
+  width: calc(var(--rail) - 8px);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--panel-shadow);
+}
+[data-sidebar-style='Floating'] .desktop-sidebar .workspace-nav[data-preview='true'] {
+  width: var(--sidebar-width);
+}
+[data-sidebar-style='Minimal'] :is(.workspace-nav, .sample aside) {
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--brand-ink);
+  background: var(--card);
+  border-right: 1px solid var(--border);
+}
+.desktop-sidebar {
+  container-type: inline-size;
+}
+.workspace-nav .nav-item > span,
+.workspace-nav .demo-label > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.workspace-nav .nav-item > svg:first-child {
+  flex-shrink: 0;
+}
+@container (max-width:231px) {
+  .workspace-nav[data-compact='false'] nav {
+    padding-inline: 6px;
+  }
+  .workspace-nav[data-compact='false'] .nav-brand {
+    padding-inline: 10px;
+  }
+  .workspace-nav[data-compact='false'] .brand {
+    font-size: var(--text-lg);
+  }
+  .workspace-nav[data-compact='false'] .nav-item {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  .workspace-nav[data-compact='false'] .nav-branch-heading .nav-item {
+    padding-right: 26px;
+  }
+  .workspace-nav[data-compact='false'] .nav-children .nav-children {
+    margin-left: 7px;
+  }
+  .workspace-nav[data-compact='false'] .product-switch {
+    font-size: var(--text-2xs);
+    gap: 0;
+  }
+  .workspace-nav[data-compact='false'] .product-switch a {
+    font-size: inherit;
+    letter-spacing: normal;
+    padding-inline: 2px;
+  }
+  .workspace-nav[data-compact='false'] .nav-item span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .workspace-nav[data-compact='false'] .nav-item .nav-follow {
+    display: none;
+  }
+  .workspace-nav[data-compact='false'] .nav-bottom {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 720px) {
+  [data-header-style='Floating'] .workspace-header {
+    margin-inline: 2px;
+    padding-inline: 3px;
+  }
+}
+html[data-scrollbar],
+html[data-scrollbar] :where(.workspace *, [role='dialog']) {
+  scrollbar-width: thin;
+}
+html[data-scrollbar='Standard'],
+html[data-scrollbar='Standard'] :where(.workspace *, [role='dialog']) {
+  scrollbar-width: auto;
+}
+html[data-scrollbar='Auto-hide']:not(:hover, :focus-within),
+html[data-scrollbar='Auto-hide'] .workspace :not(:hover, :focus-within) {
+  scrollbar-color: transparent transparent;
+}
+@keyframes ui-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-distance, 0));
+  }
+}
+[data-transition='Slide'] {
+  --enter-distance: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-transition='None'], [data-speed='Off'])
+    :is(
+      .workspace-content > main,
+      .workspace-grid-page:not([hidden]) > main,
+      .sample-main
+    ) {
+    animation: ui-enter var(--ui-speed) ease-out;
+  }
+}
+:root
+  .workspace
+  :is(
+    .nav-item,
+    .nav-chevron,
+    .nav-edge,
+    .desktop-sidebar .workspace-nav,
+    .ui-field,
+    .ui-button
+  ) {
+  transition-duration: var(--ui-speed);
+}
+html[data-speed='Off'] body *,
+html[data-speed='Off'] body *::before,
+html[data-speed='Off'] body *::after {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root body *,
+  :root body *::before,
+  :root body *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

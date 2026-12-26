@@ -1,0 +1,12 @@
+dist
+storybook-static
+playwright-report
+test-results
+coverage
+package-lock.json
+src/api/generated
+.github
+.husky/_
+.web-sync.local/
+dist-electron
+release

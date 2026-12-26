@@ -1,0 +1,100 @@
+import { expect, test } from './portal.ts'
+
+test('edits, reviews and resets sample entries with the keyboard', async ({ page }) => {
+  await page.goto('/appearance')
+  if (await page.getByRole('button', { name: 'Open navigation' }).isVisible()) {
+    await page.getByRole('button', { name: 'Open navigation' }).click()
+  }
+  await page.getByRole('link', { name: 'Component library' }).click()
+  const search = page.getByRole('combobox', { name: 'Customer', exact: true })
+  await search.fill('Karthik')
+  await page.getByRole('option', { name: 'Karthik Raj' }).waitFor()
+  await search.press('ArrowDown')
+  await search.press('Enter')
+  await expect(page.getByText('KYC Pending', { exact: true })).toBeVisible()
+  const deduction = page.getByLabel('Deduction')
+  await deduction.fill('20')
+  await page.getByText('Review example').click()
+  await expect(page.getByText('Deduction cannot exceed gross weight.')).toBeVisible()
+  await deduction.fill('0.100')
+  await page.getByText('Review example').click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('19.400 gm')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Reset example' }).click()
+  await dialog.getByText('Reset', { exact: true }).click()
+  await expect(deduction).toHaveValue('1.150')
+})
+
+test('filters records and retains form values across tabs', async ({ page }) => {
+  await page.goto('/components')
+  await page.getByLabel('Loan amount').fill('99.50')
+  await page.getByRole('tab', { name: 'Data grid' }).click()
+  await expect(page.getByText('GL-2048')).toBeVisible()
+  await page.getByLabel('Filter by status').selectOption('Overdue')
+  await expect(page.getByText('GL-2048')).toBeHidden()
+  await expect(page.getByText('GL-2045')).toBeVisible()
+  await page.getByRole('tab', { name: 'Loan form' }).click()
+  await expect(page.getByLabel('Loan amount')).toHaveValue('99.50')
+})
+
+test('fits narrow screens and handles error and loading states', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 810 })
+  await page.goto('/appearance')
+  await page.getByRole('button', { name: 'Dark', exact: true }).click()
+  if (await page.getByRole('button', { name: 'Open navigation' }).isVisible()) {
+    await page.getByRole('button', { name: 'Open navigation' }).click()
+  }
+  await page.getByRole('link', { name: 'Component library' }).click()
+  await page.getByText('Review example').waitFor()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  await page.getByRole('tab', { name: 'Controls & feedback' }).click()
+  await page.getByRole('button', { name: 'Error', exact: true }).click()
+  await page.getByRole('button', { name: 'Retry' }).click()
+  await expect(page.getByText('No records found')).toBeVisible()
+  await page.getByRole('switch').click()
+  await expect(page.getByRole('button', { name: 'Primary', exact: true })).toBeDisabled()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+})
+
+test('finds the grid, opens the sample receipt and protects form edits', async ({
+  page,
+}) => {
+  await page.goto('/components')
+  await page.getByLabel('Notes').fill('test')
+  await page.getByRole('button', { name: 'Find component' }).click()
+  await page.getByPlaceholder('Type a section name…').fill('grid')
+  await page.keyboard.press('Enter')
+  await page.getByRole('button', { name: 'GL-2048' }).click()
+  await expect(page.getByText('Sample only · GL-2048')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('link', { name: 'Appearance' }).click()
+  await page.getByText('Keep editing').click()
+  await page.getByRole('tab', { name: 'Loan form' }).click()
+  await expect(page.getByLabel('Notes')).toHaveValue('test')
+  await page.getByRole('link', { name: 'Appearance' }).click()
+  await page.getByText('Discard edits').click()
+  await expect(page.getByRole('heading', { name: 'Appearance' })).toBeVisible()
+})
+
+test('exports filtered samples without grid console errors', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  await page.goto('/components')
+  await page.getByRole('button', { name: 'Find component' }).waitFor()
+  await page.keyboard.press('Control+Shift+k')
+  await page.getByPlaceholder('Type a section name…').fill('grid')
+  await page.keyboard.press('Enter')
+  await page.getByLabel('Search sample loans').fill('Ananya')
+  await expect(page.getByText('GL-2048')).toBeVisible()
+  await expect(page.getByText('GL-2045')).toBeHidden()
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export', exact: true }).click()
+  await page.getByText('Export CSV').click()
+  expect((await download).suggestedFilename()).toBe('sample-loans.csv')
+  await page.getByText('Clear filters').click()
+  await expect(page.getByText('GL-2045')).toBeVisible()
+  expect(errors).toEqual([])
+})

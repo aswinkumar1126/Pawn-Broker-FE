@@ -1,0 +1,209 @@
+.export-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 335px) minmax(0, 1fr);
+  gap: 22px;
+  height: clamp(350px, calc(90dvh - 167px), 720px);
+}
+.export-controls {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 2px 12px 12px 2px;
+  font-size: var(--text-sm);
+}
+.export-controls fieldset {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 15px;
+}
+.export-controls legend {
+  font-weight: 650;
+  padding-right: 10px;
+}
+.export-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 6px;
+  font-size: var(--text-xs);
+}
+.export-options label,
+.remember-options {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.export-controls input[type='checkbox'],
+.remember-options input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--primary);
+}
+.export-controls label {
+  cursor: pointer;
+}
+.export-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+.proof-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--text-xs);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.proof-toolbar strong {
+  font-size: var(--text-base);
+}
+.proof-toolbar span:first-of-type {
+  color: var(--muted-foreground);
+  margin-right: auto;
+}
+.proof-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--muted);
+  border-radius: 8px;
+}
+.proof-toolbar button:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.paper-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+  scrollbar-width: thin;
+}
+.proof-sheet {
+  position: relative;
+  container-type: inline-size;
+  background: white;
+  color-scheme: light;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.paper-scroll .proof-sheet {
+  box-shadow: 0 3px 14px #0613261c;
+  margin-bottom: 16px;
+}
+.proof-table {
+  position: absolute;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+}
+.proof-table td {
+  overflow: hidden;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+}
+.remember-options {
+  font-size: var(--text-xs);
+  margin-right: auto;
+}
+@media (max-width: 900px) {
+  .export-layout {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    gap: 14px;
+  }
+  .export-controls {
+    display: contents;
+    overflow: visible;
+    padding: 0;
+  }
+  .export-controls fieldset {
+    order: 1;
+    margin-top: 0;
+  }
+  .export-controls > div:first-child {
+    margin-bottom: 0;
+  }
+  .export-controls > label {
+    font-size: var(--text-sm);
+  }
+  .export-preview {
+    height: clamp(240px, 37dvh, 420px);
+  }
+  .export-actions {
+    position: sticky;
+    bottom: -1rem;
+    padding: 10px 0;
+    background: var(--card);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .remember-options {
+    grid-column: 1/-1;
+  }
+  .export-actions button {
+    padding-inline: 5px;
+    font-size: var(--text-2xs);
+  }
+  .proof-toolbar {
+    padding: 6px;
+    gap: 5px;
+  }
+  .paper-scroll {
+    padding: 10px;
+  }
+}
+@media (max-width: 500px) {
+  .export-actions button svg {
+    display: none;
+  }
+  .proof-toolbar strong {
+    display: none;
+  }
+  .export-actions {
+    grid-template-columns: 1.25fr 1fr 0.9fr 1.6fr;
+  }
+  .export-options {
+    font-size: var(--text-2xs);
+  }
+}
+@media print {
+  .export-paper {
+    width: 100%;
+    margin: 0;
+  }
+  .proof-sheet {
+    break-after: page;
+    break-inside: avoid;
+    width: 100%;
+  }
+  .proof-sheet:last-child {
+    break-after: auto;
+  }
+}
+
+.proof-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  white-space: nowrap;
+}
+.proof-footer span:last-child {
+  text-align: right;
+}

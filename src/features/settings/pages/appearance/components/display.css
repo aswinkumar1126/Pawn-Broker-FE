@@ -1,0 +1,110 @@
+.appearance-sections {
+  flex-wrap: wrap;
+}
+.appearance-page .appearance-sections button {
+  padding-inline: clamp(7px, 1.2cqi, 16px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.appearance-sections button svg {
+  flex-shrink: 0;
+}
+.display-note,
+.theme-confirm {
+  background: color-mix(in srgb, var(--brand-ink) 6%, var(--card));
+  padding: 14px;
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  display: flex;
+  gap: 10px;
+}
+.controls h2:has(> svg) {
+  justify-content: flex-start;
+}
+.controls > .display-note {
+  margin-bottom: 20px;
+  padding: 14px;
+  border-top: 0;
+}
+.controls > .ui-button:last-child {
+  margin-bottom: 20px;
+}
+.display-sample {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.sample .figures strong,
+.sample .loan b {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.sample .figures > div {
+  min-width: 0;
+}
+.display-note svg {
+  flex-shrink: 0;
+  color: var(--brand-ink);
+}
+.theme-confirm {
+  margin-top: 12px;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.saved-theme {
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+  padding: 14px;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+.theme-strip {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr 1fr;
+  height: 32px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+.display-sample {
+  padding: clamp(12px, 3cqi, 22px);
+  font-size: var(--text-sm);
+}
+.display-sample dl {
+  margin-top: 14px;
+}
+.display-sample dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+.display-sample dt {
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+}
+.display-sample dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  text-align: right;
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+.display-sample dl > div:last-child {
+  font-size: var(--text-base);
+  color: var(--brand-ink);
+  padding-bottom: 0;
+}
+@container (max-width:600px) {
+  .appearance-page .appearance-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .appearance-page .appearance-sections button {
+    font-size: var(--text-xs);
+    gap: 4px;
+  }
+}

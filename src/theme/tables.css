@@ -1,0 +1,106 @@
+/* Screen tables only. Export pages and receipt canvases use document settings. */
+[data-header-case='original'] {
+  --table-header-case: none;
+}
+[data-header-case='lowercase'] {
+  --table-header-case: lowercase;
+}
+[data-header-case='uppercase'] {
+  --table-header-case: uppercase;
+}
+.workspace-grid :is(.ag-header-cell-text, .ag-header-group-text),
+:is(.workspace-table, .db-table, .c360-table, .c360-breakdown) thead th {
+  text-transform: var(--table-header-case, uppercase);
+}
+.workspace-grid {
+  --ag-cell-horizontal-padding: var(--table-pad);
+}
+.workspace-grid .ag-root-wrapper {
+  border-radius: var(--radius);
+}
+.workspace-grid :is(.ag-cell, .ag-header-cell) {
+  padding-inline: var(--table-pad);
+  font-size: var(--table-size);
+}
+.workspace-grid .ag-header-cell-label {
+  font-size: var(--table-size);
+}
+.workspace-grid .ag-row-odd:not(.ag-row-selected) {
+  background-color: var(--card);
+}
+[data-stripes='true'] .workspace-grid .ag-row-odd:not(.ag-row-selected) {
+  background-color: color-mix(in srgb, var(--foreground) 3.5%, var(--card));
+}
+.workspace-grid .ag-right-aligned-cell,
+.workspace-table [data-number='true'] {
+  text-align: var(--number-align);
+}
+[data-align-numbers='Left']
+  .workspace-grid
+  .ag-right-aligned-header
+  .ag-header-cell-label {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+[data-align-numbers='Center']
+  .workspace-grid
+  .ag-right-aligned-header
+  .ag-header-cell-label {
+  justify-content: center;
+}
+.workspace-grid .ag-row-selected,
+.workspace-grid .ag-row:has(.ag-cell-focus),
+.workspace-table tr[aria-selected='true'] td {
+  background-color: color-mix(in srgb, var(--selected-ink) 16%, var(--card)) !important;
+}
+.workspace-table tr[aria-selected='true'] td:first-child {
+  box-shadow: inset 3px 0 var(--selected-ink);
+}
+.workspace-grid .negative-value,
+.workspace-table td[data-negative='true'] {
+  color: var(--negative-ink);
+}
+.workspace-table :is(td, th) {
+  padding-inline: var(--table-pad);
+  font-size: var(--table-size);
+}
+.workspace-table tbody tr:not([data-total]) td,
+.workspace-table tr[data-total] td {
+  height: var(--table-row);
+}
+.workspace-table thead th {
+  padding-block: 8px;
+}
+html:not([data-header-tone='Default']) .workspace-table thead th {
+  background: var(--table-head) !important;
+  color: var(--table-head-text) !important;
+}
+[data-horizontal-lines='false'] .workspace-grid .ag-row {
+  border-bottom-color: transparent;
+}
+[data-horizontal-lines='false'] .workspace-table :is(td, th) {
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+[data-vertical-lines='false'] .workspace-table :is(td, th) {
+  border-inline-width: 0;
+}
+[data-vertical-lines='true'] .workspace-grid :is(.ag-cell, .ag-header-cell) {
+  border-right: 1px solid var(--border);
+}
+[data-vertical-lines='true'] .workspace-table :is(td, th):not(:last-child) {
+  border-right-width: 1px;
+}
+[data-highlight-totals='false'] .workspace-table tr[data-total] td {
+  font-weight: var(--ui-weight);
+  background: var(--card);
+  color: var(--foreground);
+}
+[data-highlight-totals='true'] .workspace-table tr[data-total] td {
+  background: color-mix(in srgb, var(--brand-ink) 9%, var(--card));
+  font-weight: 700;
+}
+[data-highlight-totals='true'] .workspace-grid .ag-row-pinned {
+  font-weight: 700;
+  background: var(--muted);
+}

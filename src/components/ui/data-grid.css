@@ -1,0 +1,18 @@
+.workspace-grid {
+  container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+  .workspace-grid .ag-paging-page-size {
+    display: none;
+  }
+}
+@container (max-width: 410px) {
+  .workspace-grid .ag-paging-row-summary-panel {
+    display: none;
+  }
+  .workspace-grid .ag-paging-panel {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}

@@ -1,0 +1,19 @@
+.form-rows .form-field {
+  grid-template-columns: var(--label-width, min(36%, 8rem)) minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: center;
+}
+.form-rows .form-field > label {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.form-rows .form-field > :not(label) {
+  min-width: 0;
+  grid-column: 2;
+}
+.form-rows .form-field > span {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,100 @@
+.workspace-command {
+  width: min(640px, 94vw);
+  max-width: 640px;
+  padding: 18px;
+}
+.workspace-command .global-command {
+  font-size: var(--text-sm);
+}
+.command-field,
+.command-filters,
+.command-foot,
+.command-symbol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.command-field {
+  background: var(--muted);
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.command-field:focus-within {
+  border-color: var(--brand-ink);
+}
+.command-filters {
+  gap: 5px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.command-filters button,
+.command-field kbd {
+  font-size: var(--text-xs);
+  font-weight: 550;
+  padding: 6px 9px;
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+}
+.command-filters button:hover,
+.command-field kbd {
+  background: var(--background);
+}
+.command-filters [aria-pressed='true'],
+.workspace-command [cmdk-item][data-selected='true'] {
+  background: color-mix(in srgb, var(--brand-ink) 10%, var(--card));
+  color: var(--brand-ink);
+}
+.workspace-command [cmdk-list] {
+  max-height: min(44dvh, 400px);
+}
+.workspace-command [cmdk-item] {
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.command-symbol {
+  flex-shrink: 0;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.command-label {
+  overflow-wrap: anywhere;
+}
+.global-command small {
+  font-size: var(--text-xs);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.command-foot {
+  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  flex-wrap: wrap;
+  font-size: var(--text-2xs);
+  color: var(--muted-foreground);
+}
+.command-foot span:first-child {
+  margin-right: auto;
+  font-weight: 650;
+  color: var(--brand-ink);
+}
+@media (max-width: 520px) {
+  .workspace-command {
+    padding: 12px;
+  }
+  .command-filters button {
+    padding: 5px;
+  }
+  .command-foot span:not(:first-child) {
+    display: none;
+  }
+  .command-field kbd {
+    display: none;
+  }
+}

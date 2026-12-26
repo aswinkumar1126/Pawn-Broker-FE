@@ -1,0 +1,37 @@
+.compact-entry {
+  --entry-pad: 12px;
+  --entry-gap: 9px;
+  --control-height: 2.125rem;
+  --control-padding: 0.25rem;
+  --card-padding: var(--entry-pad);
+}
+[data-density='Compact'] .compact-entry {
+  --entry-pad: 9px;
+  --entry-gap: 6px;
+  --control-height: 1.875rem;
+  --control-padding: 0.1875rem;
+}
+.compact-entry .ui-button {
+  min-height: var(--control-height);
+  padding: 4px 9px;
+  gap: 5px;
+}
+
+.compact-entry .form-rows {
+  --label-width: min(36%, 6.5rem);
+}
+.compact-entry .form-rows .ui-field {
+  font-size: var(--text-xs);
+}
+.compact-entry .form-rows [data-date-input] {
+  padding-right: 35px;
+}
+.compact-entry .form-rows .form-field > label {
+  font-weight: 550;
+}
+@media (pointer: coarse) {
+  .compact-entry,
+  [data-density='Compact'] .compact-entry {
+    --control-height: 2.375rem;
+  }
+}

@@ -1,0 +1,105 @@
+.help-tip {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-block: -4px;
+  border-radius: 99px;
+  color: var(--muted-foreground);
+  vertical-align: middle;
+}
+.help-tip:hover,
+.help-tip[data-popup-open] {
+  color: var(--brand-ink);
+  background: var(--accent);
+}
+.page-guide {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  font-size: var(--text-sm);
+  background: color-mix(in srgb, var(--accent) 55%, var(--card));
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+}
+.page-guide > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+}
+.page-guide > button svg:first-child {
+  color: var(--brand-ink);
+  flex-shrink: 0;
+}
+.page-guide > button svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.page-guide ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  counter-reset: step;
+  margin: 8px 0 2px 25px;
+  color: var(--muted-foreground);
+}
+.page-guide li {
+  counter-increment: step;
+}
+.page-guide li::before {
+  content: counter(step) '. ';
+  font-weight: 650;
+  color: var(--brand-ink);
+}
+
+/* Beginner mode leaves out the tools for shaping tables. Search, sorting and export stay. */
+[data-experience='Beginner'] .advanced-grid > .grid-bar,
+[data-experience='Beginner'] .trail + .tool-dock [aria-label='Split workspace'] {
+  display: none;
+}
+
+/* Expert mode fits more records on the screen. */
+[data-experience='Expert'] {
+  --card-padding: 0.75rem;
+  --section-gap: 0.75rem;
+  --control-height: 2rem;
+  --control-padding: 0.25rem;
+}
+[data-experience='Expert'] .workspace-content {
+  padding-block: 12px;
+}
+[data-experience='Expert'] .page-header-note {
+  display: none;
+}
+
+/* Keeps the help button on the label line of a field. */
+.field-help {
+  position: relative;
+}
+.field-help > .help-tip {
+  position: absolute;
+  top: 3px;
+  right: 0;
+}
+
+.soft-meter {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  background: var(--muted);
+  border: 0;
+  border-radius: 99px;
+}
+.soft-meter::-webkit-progress-bar {
+  background: var(--muted);
+}
+.soft-meter::-webkit-progress-value {
+  background: var(--primary);
+  border-radius: 99px;
+}
+.soft-meter::-moz-progress-bar {
+  background: var(--primary);
+}
